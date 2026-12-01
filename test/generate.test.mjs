@@ -46,15 +46,22 @@ test("a Kiro agent made from one with no tools: line gets every tool tag, since 
   }
 });
 
-test("Claude Code injects every rule at session start and into every subagent", () => {
+test("Claude Code injects every rule at session start, and into a subagent all but those for talking to the user", () => {
   const { hooks } = JSON.parse(read("hooks", "hooks.json"));
   const injected = (event) => hooks[event][0].hooks
     .map((hook) => /inject-rule\.js" ([a-z0-9-]+)$/.exec(hook.command)?.[1])
     .filter(Boolean)
     .map((rule) => `${rule}.md`)
     .sort();
+  const mainSessionOnly = [
+    "close-the-turn-clearly.md",
+    "give-full-paths.md",
+    "interactive-questions.md",
+    "pressure-test-before-answering.md",
+    "recommend-multiagent-workflow.md",
+  ];
   assert.deepEqual(injected("SessionStart"), guidelines);
-  assert.deepEqual(injected("SubagentStart"), guidelines);
+  assert.deepEqual(injected("SubagentStart"), guidelines.filter((rule) => !mainSessionOnly.includes(rule)));
 });
 
 test("Kiro's hooks run the scripts from the folder the README clones into", () => {

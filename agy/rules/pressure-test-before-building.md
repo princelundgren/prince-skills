@@ -14,6 +14,8 @@ whether to proceed, ask, or run a full adversarial pass with the `pressure-test`
 
 2. **Tier 2: some ambiguity, or moderate stakes**
    - Ask as `interactive-questions` says, then proceed
+   - A subagent, which can't ask the user, proceeds on a stated assumption and names the question
+     in its report
    - As many questions as the ambiguity requires, no fixed cap
 
 3. **Tier 3: not one sentence, hard to reverse, or architecture-shaping**

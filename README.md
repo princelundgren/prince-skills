@@ -12,8 +12,9 @@ past repeated failures, and treat a decided trade-off as a bug.
 
 ## What's in it
 
-**Rules**, always on: in every session, and in Claude Code in every subagent too. Kiro loads two of
-them only when a request fits them, and agy nine (Known limits).
+**Rules**, always on: in every session, and in Claude Code in every subagent, except the five
+about talking to the user (`MAIN_SESSION_ONLY` in `scripts/generate.mjs`). Kiro loads two of them
+only when a request fits them, and agy nine (Known limits).
 
 | Rule | What it makes the agent do |
 |---|---|
@@ -146,9 +147,10 @@ reads it from the environment agy starts in.
 - **`fact-check-nudge` costs a turn** each time it asks, and its reply repeats the answer, so an
   interactive session shows it twice. Kiro and agy ask after every turn, so they show every answer
   that isn't skipped twice. It doesn't run under Qwen Code.
-- **The rules take about 26,000 characters of context** in every session, and in Claude Code in
-  every subagent too. Kiro loads `recommend-multiagent-workflow` and `surface-shared-gotchas` only
-  when a request fits them, and not at all under Kiro CLI's V2 harness; agy loads under 11,000.
+- **The rules take about 26,000 characters of context** in every session, and in Claude Code about
+  18,000 in every subagent. Kiro loads `recommend-multiagent-workflow` and
+  `surface-shared-gotchas` only when a request fits them, and not at all under Kiro CLI's V2
+  harness; agy loads under 11,000.
 - **Hooks need `node`** on `PATH`.
 
 ## Data and privacy

@@ -43,13 +43,3 @@ test("a name that isn't a rule's fails without reading outside guidelines/", () 
     assert.equal(result.stdout, "");
   }
 });
-
-test("the plugin injects every rule at session start and at every subagent start", () => {
-  const hooks = JSON.parse(fs.readFileSync(path.join(ROOT, "hooks", "hooks.json"), "utf8")).hooks;
-  for (const event of ["SessionStart", "SubagentStart"]) {
-    const commands = hooks[event].flatMap((group) => group.hooks).map((hook) => hook.command);
-    for (const rule of RULES) {
-      assert.ok(commands.some((command) => command.endsWith(`inject-rule.js" ${rule}`)), `${event} lacks ${rule}`);
-    }
-  }
-});

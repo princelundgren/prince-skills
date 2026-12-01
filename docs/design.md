@@ -14,9 +14,11 @@ needs from them: the plugin's `hooks/hooks.json`, `QWEN.md`, `kiro/` and `agy/`.
 A Claude Code plugin ships commands, agents, skills, hooks and MCP servers, but not rules.
 
 - **Claude Code:** `inject-rule.js` prints one rule as `additionalContext`, on `SessionStart` and
-  on `SubagentStart`, the only way a hook's context reaches a subagent. One hook per rule, because
-  Claude Code passes a string over 10,000 characters as a file path with a short preview, which
-  the model isn't asked to read. A test fails when a rule reaches 9,000 characters.
+  on `SubagentStart`, the only way a hook's context reaches a subagent. A subagent gets every rule
+  but those for talking to the user (`MAIN_SESSION_ONLY` in `scripts/generate.mjs`), since it
+  reports to the session that started it. One hook per rule, because Claude Code passes a string
+  over 10,000 characters as a file path with a short preview, which the model isn't asked to read.
+  A test fails when a rule reaches 9,000 characters.
 - **Qwen Code:** the rules are concatenated into `QWEN.md`, which Qwen loads as an extension's
   context file. `inject-rule.js` prints nothing when Qwen's `QWEN_PROJECT_DIR` is set, so a session
   doesn't get each rule twice.
