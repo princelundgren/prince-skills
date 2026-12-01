@@ -64,6 +64,16 @@ const AGY_ON_DEMAND = {
   "python-script-dependencies": "Use when a one-off Python script or python3 run needs a package outside the standard library.",
 };
 
+// Claude Code injects these into the main session only, not into subagents: they govern talking to
+// the user, and a subagent reports to the session that started it.
+const MAIN_SESSION_ONLY = new Set([
+  "close-the-turn-clearly",
+  "give-full-paths",
+  "interactive-questions",
+  "pressure-test-before-answering",
+  "recommend-multiagent-workflow",
+]);
+
 function listNames(dir, extension) {
   return fs.readdirSync(path.join(ROOT, dir))
     .filter((file) => file.endsWith(extension))
@@ -81,12 +91,12 @@ function nodeHook(script, ...args) {
 }
 
 function pluginHooks(rules) {
-  const ruleHooks = rules.map((rule) => nodeHook("inject-rule.js", rule));
+  const ruleHook = (rule) => nodeHook("inject-rule.js", rule);
   const repairCoreBare = nodeHook("repair-core-bare.js");
   return {
     hooks: {
-      SessionStart: [{ hooks: [repairCoreBare, ...ruleHooks] }],
-      SubagentStart: [{ hooks: ruleHooks }],
+      SessionStart: [{ hooks: [repairCoreBare, ...rules.map(ruleHook)] }],
+      SubagentStart: [{ hooks: rules.filter((rule) => !MAIN_SESSION_ONLY.has(rule)).map(ruleHook) }],
       PostToolUse: [{ matcher: "EnterWorktree|ExitWorktree|Agent", hooks: [repairCoreBare] }],
       UserPromptSubmit: [{ hooks: [nodeHook("fact-check-first.js")] }],
       Stop: [{ hooks: [nodeHook("fact-check-nudge.js")] }],
@@ -222,9 +232,14 @@ function listFiles(dir) {
 function expectedFiles() {
   const rules = listNames("guidelines", ".md");
   const agents = listNames("agents", ".md");
-  const tables = [["KIRO_ON_DEMAND", KIRO_ON_DEMAND], ["AGY_ON_DEMAND", AGY_ON_DEMAND], ["AGY_ALWAYS_ON", AGY_ALWAYS_ON]];
+  const tables = [
+    ["KIRO_ON_DEMAND", Object.keys(KIRO_ON_DEMAND)],
+    ["AGY_ON_DEMAND", Object.keys(AGY_ON_DEMAND)],
+    ["AGY_ALWAYS_ON", Object.keys(AGY_ALWAYS_ON)],
+    ["MAIN_SESSION_ONLY", [...MAIN_SESSION_ONLY]],
+  ];
   for (const [table, names] of tables) {
-    for (const rule of Object.keys(names)) {
+    for (const rule of names) {
       if (!rules.includes(rule)) throw new Error(`${table} names ${rule}, which is not in guidelines/`);
     }
   }
