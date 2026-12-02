@@ -143,3 +143,4 @@ request runs with a read-only token and no secrets.
 A pull request a person opens from this repository gets a Claude review once it is out of draft
 (`claude-code-review.yml`), which comments and never approves; the maintainer reads it and merges.
 A fork's pull request gets none, since the review needs a secret, and neither does a bot's.
+The maintainer's `gemini-review` label adds a Gemini review the same way (`gemini-code-review.yml`).
