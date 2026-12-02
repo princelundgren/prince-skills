@@ -26,3 +26,5 @@ nothing about the maintainer's own machines, accounts, private repositories or e
   read its `## Claude review of <sha>` summary, and fix or answer each 🔴 and 🟡 before the
   maintainer merges. Fix a 🔵 only in a push that also fixes something else; otherwise answer it
   and resolve its thread. Forks, drafts and bots' pull requests get no review.
+- **The maintainer's `gemini-review` label on a pull request adds a Gemini review**
+  (`gemini-code-review.yml`), which comments and never approves.
