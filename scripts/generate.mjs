@@ -68,8 +68,8 @@ const AGY_ON_DEMAND = {
 // the user, and a subagent reports to the session that started it.
 const MAIN_SESSION_ONLY = new Set([
   "close-the-turn-clearly",
-  "give-full-paths",
   "interactive-questions",
+  "paths-and-commands-for-the-user",
   "pressure-test-before-answering",
   "recommend-multiagent-workflow",
 ]);
@@ -120,8 +120,8 @@ function kiroSteering(rule) {
 const AGY_ALWAYS_ON = {
   "check-for-a-prior-decision": "Before calling code, config or docs broken, look for a decision behind it.",
   "close-the-turn-clearly": "End every non-trivial turn with what changed, what needs the user, and what's next.",
-  "give-full-paths": "Write absolute paths for anything the user opens or runs.",
   "keep-working-after-a-mid-task-prompt": "A message sent mid-task adds to the work unless it says it replaces it.",
+  "paths-and-commands-for-the-user": "Write absolute paths and one-row commands (or a script) for anything the user opens or runs.",
   "stop-after-repeated-failures": "After 2-3 failed variations of one action, stop guessing and switch strategy.",
   "verify-before-asserting": "Check every factual claim against a live source before stating it.",
 };

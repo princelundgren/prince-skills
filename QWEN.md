@@ -175,19 +175,6 @@ mid-work. Covers all work; `interactive-questions` covers how to ask.
      `/compact <what to keep>` (Qwen Code: `/compress <what to keep>`)
    - When both fit, `/clear`: a summary is lossy, and the next turn reads it as fact
 
-# Write full paths for anything the user opens or runs
-
-Covers every path in a message to the user: a file to open, a command to run, a `file:line`
-reference. Not text that lands in a repo (code, docs, commits, PRs), which keeps its own paths.
-
-- **Absolute, never relative**: `<checkout>/docs/setup.md`, not `docs/setup.md`; the
-  user's terminal is rarely in the session's folder.
-- **A command says where it runs**: `cd <absolute dir> && <command>`, or absolute paths inside
-  the command.
-- **The path on the machine that runs it**: another host's own path, after the `ssh <host>` that
-  reaches it.
-- **`file:line` references too**, so they open from any folder.
-
 # Ask interactively when there's a discrete choice; plaintext when there isn't
 
 A small set of discrete choices goes to the user as a multiple-choice question, so the answer is a
@@ -256,6 +243,20 @@ deploy. A slip caught before anyone or anything relied on it just gets fixed.
 - **Record the cause and the prevention** where the next session finds them: the issue tracker or
   the project's notes. A second occurrence goes to the user as a proposed check, not a new line of
   prose.
+
+# Full paths and one-row commands for the user
+
+Covers paths and commands in messages to the user (not text that lands in a repo, which keeps its
+own paths).
+
+- **Absolute, never relative**: `<checkout>/docs/setup.md`, not `docs/setup.md`; the user's
+  terminal is rarely in the session's folder.
+- **A command says where it runs**: `cd <absolute dir> && <command>`, or absolute paths inside it.
+- **One short row, or a script**: a command for the user must fit on one line (under ~80 chars) in
+  a fenced block; for anything longer or multi-command, write an executable script outside the
+  repo, summarise it, and give its full path to run, since some harnesses break multi-row pastes.
+- **Remote paths**: that host's own path, after `ssh <host>`.
+- **`file:line` references too**, so they open from any folder.
 
 # Pressure-test before answering — the same calibration, for non-coding questions
 
