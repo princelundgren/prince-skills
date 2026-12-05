@@ -55,8 +55,8 @@ test("Claude Code injects every rule at session start, and into a subagent all b
     .sort();
   const mainSessionOnly = [
     "close-the-turn-clearly.md",
-    "give-full-paths.md",
     "interactive-questions.md",
+    "paths-and-commands-for-the-user.md",
     "pressure-test-before-answering.md",
     "recommend-multiagent-workflow.md",
   ];
@@ -78,8 +78,8 @@ test("Kiro's hooks run the scripts from the folder the README clones into", () =
 // description, once they and the AGENTS.md files pass its rule budget, so most rules here load on
 // demand.
 const AGY_ALWAYS_ON = [
-  "check-for-a-prior-decision.md", "close-the-turn-clearly.md", "give-full-paths.md",
-  "keep-working-after-a-mid-task-prompt.md", "stop-after-repeated-failures.md", "verify-before-asserting.md",
+  "check-for-a-prior-decision.md", "close-the-turn-clearly.md", "keep-working-after-a-mid-task-prompt.md",
+  "paths-and-commands-for-the-user.md", "stop-after-repeated-failures.md", "verify-before-asserting.md",
 ];
 const AGY_ALWAYS_ON_BYTES = 11000;
 

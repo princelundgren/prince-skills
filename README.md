@@ -30,7 +30,7 @@ only when a request fits them, and agy nine (Known limits).
 | [`close-the-turn-clearly`](guidelines/close-the-turn-clearly.md) | End each turn with what changed, what needs you and what's next |
 | [`clean-code`](guidelines/clean-code.md) | Write names, functions, comments and tests a stranger can safely change |
 | [`surface-shared-gotchas`](guidelines/surface-shared-gotchas.md) | Write a shared tool's gotcha where every user of the tool will look |
-| [`give-full-paths`](guidelines/give-full-paths.md) | Give absolute paths for anything the user opens or runs |
+| [`paths-and-commands-for-the-user`](guidelines/paths-and-commands-for-the-user.md) | Give absolute paths and one-row commands (or a script) for anything the user opens or runs |
 | [`python-script-dependencies`](guidelines/python-script-dependencies.md) | Run a one-off script's packages with `uv run --with`, never assume them |
 | [`recommend-multiagent-workflow`](guidelines/recommend-multiagent-workflow.md) | Offer the `Workflow` tool, where the session has it, when a task fits it |
 

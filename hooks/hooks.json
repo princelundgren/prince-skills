@@ -30,11 +30,6 @@
           },
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/inject-rule.js\" give-full-paths",
-            "timeout": 10
-          },
-          {
-            "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/inject-rule.js\" interactive-questions",
             "timeout": 10
           },
@@ -46,6 +41,11 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/inject-rule.js\" own-your-mistakes",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/inject-rule.js\" paths-and-commands-for-the-user",
             "timeout": 10
           },
           {
