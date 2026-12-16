@@ -1,6 +1,6 @@
 ---
 name: comparing-products
-description: Compares and helps choose between products, tools or services — physical goods, software and apps, subscriptions and services, developer tools and libraries, and AI models; use when the user weighs specific options ("X vs Y", "which should I buy or use", "is A or B better") or asks for the best option in a category. Not for comparing source code, diffs, git branches, or arbitrary text or data.
+description: Use when weighing products, apps, tools, services, subscriptions, libraries or AI models ("X vs Y", "which should I buy or use", "is A or B better") or asking for the best in a category, for a sourced recommendation. Not for comparing code or text.
 ---
 
 # Comparing products
