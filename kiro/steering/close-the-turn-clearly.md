@@ -9,7 +9,8 @@ mid-work. Covers all work; `interactive-questions` covers how to ask.
 
 1. **End every non-trivial turn with this block**, only the sections with content, in this order
    - **Done**: what changed, one line each (commits, files, hosts), not narration
-   - **Needs you**: every open question, decision or approval, restated in full even if asked
+   - **Needs you**: every open question, decision or approval — including whether to revert a
+     change whose post-implementation check showed a regression — restated in full even if asked
      mid-turn
    - **Next**: what happens next, and whether it waits on *Needs you*
    - **Heads-up**: found but not acted on; anything unverified or assumed

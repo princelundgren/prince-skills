@@ -26,6 +26,11 @@ What counts as proof that work is done: run the check, read its output, claim on
    - Skipped or unverifiable here: say exactly that ("config written but not exercised")
    - Test-first work: the runner's real output for red and for green
 
-4. **Not verification**
+4. **When verification shows the change is worse**
+   - A regression, degraded metric, or unmet goal is not "done": report the before/after numbers
+   - Put reverting or adjusting the change in *Needs you* (`close-the-turn-clearly`) so the user
+     decides; don't leave a bad change silently in place or revert a deployed/shared change unasked
+
+5. **Not verification**
    - Typecheck or lint where a runtime path can be driven
    - Closing work without checking that the design doc governing it still matches
