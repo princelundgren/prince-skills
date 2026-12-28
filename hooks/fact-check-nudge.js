@@ -105,13 +105,14 @@ function hasPendingRequest(session) {
 // stop_hook_active alone can't mean this hook asked: another plugin's Stop hook can set it. The
 // log decides, so one request gets one reply however many tool calls the check makes.
 function handleStop(payload) {
+  if (isWaitingOnBackgroundWork(payload)) return;
   const message = typeof payload.last_assistant_message === "string" ? payload.last_assistant_message : "";
   const session = payload.session_id;
   if (hasPendingRequest(session)) {
     appendToLog({ event: "replied", session, reply: message.slice(0, LOGGED_REPLY_CHARS) });
     return;
   }
-  if (payload.stop_hook_active || message.length < MIN_MESSAGE_CHARS || isWaitingOnBackgroundWork(payload)) return;
+  if (payload.stop_hook_active || message.length < MIN_MESSAGE_CHARS) return;
   appendToLog({ event: "asked", session, message_chars: message.length });
   const output = { hookSpecificOutput: { hookEventName: "Stop", additionalContext: buildRequest() } };
   process.stdout.write(`${JSON.stringify(output)}\n`);
