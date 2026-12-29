@@ -118,6 +118,17 @@ test("a turn waiting on a background task or a scheduled wakeup ends without a c
   assert.equal(stop(stopPayload(LONG_MESSAGE, { session_crons: [{ id: "c" }] })).stdout, "");
 });
 
+test("waiting on a background task during a fact-check keeps the request pending until the real reply", (t) => {
+  const { stop, rows } = setup(t);
+  const task = { id: "t", type: "shell", status: "running" };
+  stop(stopPayload(LONG_MESSAGE));
+  assert.equal(stop(stopPayload("Checking in background...", { background_tasks: [task], stop_hook_active: true })).stdout, "");
+  assert.equal(rows().at(-1).event, "asked");
+  assert.equal(stop(stopPayload(`Everything holds. ${LONG_MESSAGE}`)).stdout, "");
+  assert.equal(rows().at(-1).event, "replied");
+  assert.match(rows().at(-1).reply, /^Everything holds\./);
+});
+
 test("a request at the end of a log larger than the scanned tail still gets one reply", (t) => {
   const { stop, rows, log } = setup(t);
   const row = JSON.stringify({ event: "asked", session: "old", pad: "z".repeat(1000) });
